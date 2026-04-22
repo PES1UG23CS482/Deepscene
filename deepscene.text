@@ -1,0 +1,383 @@
+Context-Aware Object Addition Using AI-Based Image Inpainting
+DeepScene : Context-Aware Object Addition 
+Using AI-Based Image Inpainting
+A Capstone Project in Advanced Computer Vision and AI
+Guide
+Dr. Jayashree R.
+PES University, Department of Computer Science
+Team Members
+Ritesh Reddy (PES1UG23CS482)
+Bhanu Tej (PES2UG23AM093)
+Rohit (PES1UG23AM243)
+Chiranthan (PES1UG23ME013)
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+The Problem Statement
+Traditional image manipulation is time-intensive, requiring manual adjustments for lighting, shadows, and perspective. Existing AI inpainting 
+often fails at maintaining photorealistic scene consistency.
+Inconsistent Context
+Added elements often lack accurate 
+lighting or shadow placement, making 
+them visibly pasted and jarring.
+Lack of Controllability
+Depth and Geometry 
+Mismatch
+Objects appear floating or incorrectly 
+scaled because the model ignores the 
+scene's underlying depth map.
+No unified framework offers realistic, 
+text-driven object addition while 
+addressing critical depth and lighting 
+factors.
+Our Goal: To develop an AI-powered image manipulation system that enables context-aware object addition, 
+producing seamless, photorealistic composites by automatically analyzing scene depth, lighting, and geometry.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Defining the Path to DeepScene
+Core Project Objectives and Deliverables
+Automate Object Addition 
+Pipeline
+Develop an end-to-end AI process for 
+integrating new objects into complex 
+photographic scenes.
+Preserve Context and 
+Realism
+Implement depth estimation and dynamic 
+lighting correction to ensure illumination, 
+shadow, and perspective consistency.
+Enhance Visual Coherence
+Utilize advanced diffusion and inpainting models for seamless 
+generation and blending of object boundaries.
+Enable Natural Language 
+Control
+Integrate text-prompting capabilities, 
+allowing users to describe the desired 
+object addition using simple commands.
+Develop Interactive Interface
+Construct a user-friendly web interface (Streamlit) for real-time 
+image upload, editing, and previewing.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Project Scope 
+To ensure a focused and impactful project, we have defined clear boundaries for what DeepScene will and will not address.
+In Scope
+Image-Level Object Addition
+Focusing on single, static image manipulation using state-of-the
+art diffusion and inpainting techniques.
+Context Preservation
+Core functionality includes explicit computation of lighting, depth 
+maps, and synthetic shadow generation for realism.
+Text-Based Interaction
+Integration of natural language prompts to guide object synthesis 
+and placement.
+Out of Scope
+3D or Video Processing
+No 3D scene reconstruction or multi-frame consistency for video 
+editing.
+Real-Time Simulation
+No integration with Augmented Reality (AR) rendering pipelines or 
+physical simulation engines.
+General Image Editing
+Focus is strictly on object addition; general photo retouching or 
+style transfer is excluded.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+From Scene to Synthesis
+Proposed Methodology
+Step 1: Scene Analysis
+Input image segmentation (SAM), depth estimation (Depth-Anything), and environmental lighting prediction.
+Step 2: Region Selection
+User-defined masking or automated identification of the insertion region for the new object.
+Step 3: Object Generation
+Stable Diffusion Inpainting guided by user text prompt and ControlNet for spatial conditioning (depth/mask).
+Step 4: Contextual Blending
+Applying Poisson blending, color normalization, and adaptive shadow generation based on lighting analysis.
+Step 5: Evaluation
+Objective quality metrics (SSIM, FID, LPIPS) alongside subjective user studies for realism scoring.
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+preencoded.png
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Assessing Project Viability
+Feasibility Study Summary
+17
+8 GB+
+Time Feasibility
+Months allocated for the 
+project, spanning five detailed 
+phases of research and 
+development (Aug 2025 – Dec 
+2026).
+Hardware Requirement
+Minimum VRAM necessary 
+(NVIDIA RTX or equivalent) to 
+manage large diffusion 
+models and high-resolution 
+images.
+0
+Economic Cost
+Leveraging 100% open-source 
+tools (PyTorch, Diffusers, 
+Streamlit) ensures zero 
+licensing expenditure.
+Low
+Operational Barrier
+The final product is designed 
+for intuitive, browser-based 
+deployment, minimizing 
+complex setup for the end
+user.
+The integration of established, high-performance open-source models (ControlNet, SAM) with a structured, phased approach 
+validates the project's technical and temporal viability.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Key Innovation: Intelligent Object Synthesis
+DeepScene transcends basic image inpainting by integrating spatial and photometric analysis directly into the generative process.
+1
+Depth and Photometric Context
+Unlike competitors, we explicitly feed estimated depth maps and predicted lighting conditions into the blending and generative stages.
+2
+3
+Text-Guided Synthesis
+Seamless fusion of Stable Diffusion's power with user prompts to generate and condition the exact desired object.
+Structural Coherence via ControlNet
+Utilizing ControlNet to enforce high-level structural constraints (e.g., boundaries, perspective) during object generation.
+4 Realism-Focused Evaluation
+Evaluation metrics are weighted toward visual realism and contextual fit, moving beyond traditional reconstruction loss.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+The Foundational Work
+Base Paper Overview
+Scene Composer: Controllable Object Addition with Diffusion 
+Models
+Authors: Gao H. et al., ACM Multimedia, 2025
+This paper presents a diffusion-based framework focused on adding and modifying objects using 
+semantic segmentation and spatial cues.
+Objective
+Methodology
+Develop a controllable diffusion framework for 
+object synthesis.
+Result
+Utilizes semantic segmentation and diffusion 
+priors to ensure spatial consistency.
+Achieved FID = 12.5 with strong spatial 
+coherence in editing tasks.
+Limitation: The framework lacks native adaptation for dynamic lighting and depth variations, 
+focusing primarily on synthetic datasets.
+Relevance to DeepScene
+Scene Composer provides the core framework for 
+controllable generation.
+DeepScene explicitly addresses its limitations by integrating 
+depth-, light-, and shadow-awareness to generate 
+contextually consistent, photorealistic composites.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Related Reference: Improving Blending Quality
+Priority Decay Loss-Based Image 
+Inpainting and Outpainting
+Authors: Sharma A., Singhi A., Aditya N., Kumar A., Dr. Jayashree Rangareddy 
+(Springer, 2025)
+• Introduces Priority Decay Loss (PDL) to create smoother 
+boundary transitions in filled regions.
+• Significantly enhances structural and textural continuity in 
+inpainting results.
+• Contributes a novel approach to loss function design for 
+boundary fidelity.
+DeepScene Synthesis
+Extends PDL principles to the object edge blending step, 
+ensuring the synthesized object merges naturally into the 
+existing scene's texture and context.
+Combined Insight
+DeepScene integrates controllable generation (from 
+Scene Composer) with advanced blending optimization 
+(from Priority Decay Loss), creating a superior object 
+addition pipeline.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Contextual Foundations
+Comprehensive Literature Survey Insights
+ControlNet: Adding Spatial Conditions to 
+Diffusion Models
+MagicEdit: Image Editing via Masked Diffusion
+2023
+2024
+Pioneered spatial conditioning for structural control in generative models (Core to Step 3).
+Advanced mask-guided diffusion methods for precise regional modification (Influences Step 2).
+LaMa: Large Mask Inpainting with Fourier 
+Convolutions
+Light-Aware GAN for Realistic Composition
+Scene Augmentation via Depth-Aware 
+Synthesis
+Poisson Image Editing with Deep Blending
+2022
+2024
+2024
+Set the standard for high-resolution, contextual hole-filling via inpainting techniques.
+Demonstrated techniques for accurate lighting and shadow adaptation in composites (Informs Step 4).
+Explored depth-conditioned compositing to improve 3D placement accuracy (Central to Step 1).
+2023
+Refined deep learning approaches for seamless boundary integration (A blending technique for Step 4).
+Scene Composer: Controllable Object Addition
+2025
+State-of-the-art framework for controllable scene synthesis (Our primary base architecture).
+Our project systematically integrates the latest advancements in diffusion models, spatial control, and photometric analysis to overcome the current limitations in context-aware 
+object synthesis.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Transforming Industries Through Context-Aware Object Addition
+Real-World Applications
+Creative Design
+Smart photo editing and object 
+generation
+Media & VFX
+Automated compositing and 
+visual enhancement
+E-Commerce
+Product placement and virtual 
+staging
+Dataset Augmentation
+Synthetic data generation for AI 
+models
+AR/VR Simulation
+Enhanced realism for training 
+environments
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+preencoded.png
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Empowering Diverse Professionals with AI-Driven Image Manipulation
+Target User Groups
+Graphic Designers
+Quick, realistic scene edits for creative projects and 
+marketing materials.
+Developers
+AI training dataset generation for machine learning 
+model development and testing.
+Photographers
+Intelligent retouching tools for advanced image 
+enhancement and composition.
+Students
+Learning AI-based image manipulation concepts and 
+practical application.
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+Project Timeline
+Phased development from August 2025 to December 2026.
+Au
+g 
+'25
+P1: Research & Setup
+Se
+p 
+'25
+Oc
+t 
+'25
+■ ■ ■
+No
+v 
+'25
+De
+c 
+'25
+Jan 
+'26
+Fe
+b 
+'26
+Ma
+r 
+'26
+Ap
+r 
+'26
+Ma
+y 
+'26
+Ju
+n 
+'26
+Jul 
+'26
+Au
+g 
+'26
+Se
+p 
+'26
+Oc
+t 
+'26
+No
+v 
+'26
+De
+c 
+'26
+P2: Scene Analysis & 
+Preprocessing
+P3: Model 
+Development & 
+Integration
+■ ■ ■
+■ ■ ■ ■ ■
+P4: Evaluation & 
+Optimization
+P5: Interface & 
+Documentation
+■ ■ ■
+■ ■ ■
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+References 
+Comprehensive Literature Foundation
+1.
+2.
+Gao H. et al., Scene Composer: Controllable Object Addition with Diffusion Models, ACM MM, 2025
+Sharma A. et al., Priority Decay Loss-Based Image Inpainting and Outpainting, Springer, 2025
+3.
+4.
+Li F. et al., MagicEdit: Image Editing via Masked Diffusion, ICCV, 2024
+Zhang Y. et al., ControlNet: Adding Spatial Conditions to Diffusion Models, CVPR, 2023
+5.
+6.
+Bar A. et al., Visual Prompting via Image Inpainting, NeurIPS, 2022
+Suvorov R. et al., LaMa: Resolution-Robust Large Mask Inpainting, CVPR, 2022
+7.
+8.
+Kaur P. et al., Light-Aware GAN for Realistic Composition, IEEE Access, 2024
+Chen Y. et al., Poisson Image Editing Revisited with Deep Blending, CVPR, 2023
+9.
+10.
+Zhang J. et al., Scene Augmentation via Depth-Aware Synthesis, 2024
+Wang Z. et al., Text2Human: Generating Humans from Text Descriptions, 2023
+preencoded.png
+Ritesh Reddy, Chiranthan, Bhanu Tej, Rohit
+Context-Aware Object Addition Using AI-Based Image Inpainting
+References 
+Comprehensive Literature Foundation
+11.
+12.
+Xiang H. et al., Deep Learning for Image Inpainting: A Survey, Pattern Recognition, 2023
+Ai Y. et al., DreamClear: High-Capacity Real-World Image Restoration, NeurIPS, 2024
+13.
+14.
+Jiang J. et al., All-in-One Image Restoration: Taxonomy and Trends, 2025
+Li F. et al., Text-Guided Image Inpainting with Diffusion, CVPR, 2023
+15.
+16.
+Alay H. et al., Shadow Synthesis for Scene Compositing, CVPR, 2024
+Wu T. et al., Depth-Aware Generative Object Insertion, AAAI, 2025
+17.
+18.
+Tan C. et al., Photorealistic Diffusion-Based Scene Manipulation, NeurIPS, 2024
+Quan W. et al., Deep Learning-Based Image and Video Inpainting: A Survey, arXiv, 202

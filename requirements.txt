@@ -1,0 +1,13 @@
+torch>=2.0.0
+torchvision>=0.15.0
+diffusers>=0.25.0
+transformers>=4.36.0
+accelerate>=0.25.0
+segment-anything>=1.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+tqdm>=4.65.0
+lpips>=0.1.4
+torch-fidelity>=0.3.0
+streamlit>=1.28.0

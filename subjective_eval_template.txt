@@ -1,0 +1,26 @@
+DeepScene — subjective evaluation (per image or condition)
+=========================================================
+
+Rater ID: _______________   Date: _______________
+Image / condition ID: _______________
+
+Instructions: Rate each item 1 (poor) to 5 (excellent). Use N/A if not applicable.
+
+1. Object recognizability — the requested object is clearly visible and identifiable.
+   [ ] 1  [ ] 2  [ ] 3  [ ] 4  [ ] 5
+
+2. Geometric plausibility — scale, perspective, and contact with the ground look natural.
+   [ ] 1  [ ] 2  [ ] 3  [ ] 4  [ ] 5
+
+3. Lighting consistency — brightness and color match the surrounding scene.
+   [ ] 1  [ ] 2  [ ] 3  [ ] 4  [ ] 5
+
+4. Boundary / integration — edges at the object look seamless (no obvious cut-out halo).
+   [ ] 1  [ ] 2  [ ] 3  [ ] 4  [ ] 5
+
+5. Overall realism — would you believe this photo without knowing it was edited?
+   [ ] 1  [ ] 2  [ ] 3  [ ] 4  [ ] 5
+
+Free-form notes (artifacts, failures, strengths):
+_____________________________________________________________
+_____________________________________________________________
